@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шаблон ретроспективы — Реалити ПМ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #FAFAF8;
+      --surface: #EFEDE8;
+      --surface2: #F0EEE9;
+      --dark: #1C1C1A;
+      --mid: #6B6B68;
+      --light: #A8A8A4;
+      --text: #2C2C2A;
+      --label: #5A5A57;
+      --placeholder: #8A8A87;
+      --rule: rgba(28,28,26,0.15);
+      --rule-light: rgba(28,28,26,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #ECEAE4; font-family: 'DM Sans', sans-serif; padding: 40px 20px 60px; min-height: 100vh; }
+    .page { width: 860px; max-width: 100%; margin: 0 auto; background: var(--white); border: 0.5px solid var(--rule); padding: 52px 60px; }
+    .page-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 28px; border-bottom: 0.5px solid var(--rule); margin-bottom: 32px; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 300; color: var(--dark); line-height: 1.2; }
+    .page-title em { font-style: italic; }
+    .page-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; padding-top: 4px; }
+    .page-brand { font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--light); }
+    .page-version { font-size: 10px; font-weight: 300; font-style: italic; color: var(--light); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .block { border: 0.5px solid var(--rule); padding: 26px 30px; border-radius: 1px; background: var(--white); }
+    .block-full { grid-column: 1 / -1; }
+    .block-surf { background: var(--surface); }
+    .block-header { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 0.5px solid var(--rule-light); margin-bottom: 18px; }
+    .block-num { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; color: var(--light); min-width: 22px; line-height: 1; }
+    .block-title { font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dark); }
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    label { display: block; font-size: 9px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--label); margin-bottom: 7px; }
+    input[type=text], textarea { width: 100%; background: var(--surface2); border: none; border-bottom: 0.5px solid rgba(28,28,26,0.22); padding: 9px 12px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 300; color: var(--text); outline: none; border-radius: 1px 1px 0 0; transition: border-color 0.2s, background 0.2s; }
+    input[type=text]:focus, textarea:focus { border-bottom-color: var(--dark); background: #E8E6E0; color: var(--dark); }
+    input[type=text]::placeholder, textarea::placeholder { color: var(--placeholder); font-style: italic; }
+    textarea { resize: vertical; min-height: 62px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .status-label { display: block; font-size: 9px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--label); margin-bottom: 8px; }
+    .status-row { display: flex; gap: 8px; }
+    .status-btn { flex: 1; padding: 9px 6px; border: 0.5px solid var(--rule); background: transparent; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; color: var(--placeholder); cursor: pointer; border-radius: 1px; transition: all 0.2s; text-align: center; }
+    .status-btn:hover { border-color: var(--mid); color: var(--mid); }
+    .status-btn.on { background: var(--dark); border-color: var(--dark); color: var(--white); }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    thead th { font-size: 9px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--label); padding: 7px 8px; text-align: left; border-bottom: 0.5px solid var(--rule); }
+    tbody td { padding: 0; border-bottom: 0.5px solid var(--rule-light); }
+    tbody td input { width: 100%; background: transparent; border: none; padding: 9px 8px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 300; color: var(--text); outline: none; }
+    tbody td input:focus { background: var(--surface2); color: var(--dark); }
+    tbody td input::placeholder { color: var(--placeholder); font-style: italic; }
+    .pulse-label { display: block; font-size: 9px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--label); margin-bottom: 8px; }
+    .pulse-row { display: flex; gap: 8px; margin-bottom: 0; }
+    .pulse-btn { width: 42px; height: 42px; border: 0.5px solid var(--rule); background: transparent; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300; color: var(--placeholder); cursor: pointer; border-radius: 1px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+    .pulse-btn:hover { border-color: var(--mid); color: var(--mid); }
+    .pulse-btn.on { background: var(--dark); border-color: var(--dark); color: var(--white); }
+    .page-footer { margin-top: 32px; padding-top: 22px; border-top: 0.5px solid var(--rule); display: flex; justify-content: space-between; align-items: center; }
+    .footer-note { font-size: 10px; font-weight: 300; font-style: italic; color: var(--light); max-width: 60%; }
+    .footer-brand { font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--light); }
+    .btn-wrap { display: flex; gap: 12px; width: 860px; max-width: 100%; margin: 18px auto 0; }
+    .btn-print { flex: 2; padding: 14px; background: var(--dark); border: none; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; border-radius: 1px; transition: opacity 0.2s; }
+    .btn-print:hover { opacity: 0.85; }
+    .btn-reset { flex: 1; padding: 14px; background: transparent; border: 0.5px solid rgba(28,28,26,0.3); color: var(--dark); font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; border-radius: 1px; transition: background 0.2s; }
+    .btn-reset:hover { background: var(--surface); }
+    @media (max-width: 720px) {
+      body { padding: 16px 10px 40px; }
+      .page { padding: 28px 18px; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .block-full { grid-column: 1; }
+      .block { padding: 20px 18px; }
+      .row2 { grid-template-columns: 1fr; gap: 10px; }
+      .row3 { grid-template-columns: 1fr; gap: 10px; }
+      .page-header { flex-direction: column; gap: 10px; }
+      .page-meta { align-items: flex-start; }
+      .page-title { font-size: 26px; }
+      .status-row { flex-direction: column; gap: 6px; }
+      .status-btn { width: 100%; }
+      thead th { font-size: 8px; padding: 5px 6px; }
+      tbody td input { padding: 7px 6px; font-size: 11px; }
+      .btn-wrap { flex-direction: column; width: 100%; }
+      .page-footer { flex-direction: column; gap: 8px; align-items: flex-start; }
+      .footer-note { max-width: 100%; }
+    }
+    @media (max-width: 400px) {
+      .page { padding: 20px 14px; }
+      .page-title { font-size: 22px; }
+      .block { padding: 16px 14px; }
+      .block-num { font-size: 18px; }
+      .pulse-btn { width: 36px; height: 36px; font-size: 13px; }
+    }
+    @media print {
+      @page { size: A4; margin: 1.5cm; }
+      * { background: white !important; color: #1C1C1A !important; }
+      body { background: white !important; padding: 0 !important; }
+      .page { border: none !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; }
+      .grid { gap: 12px !important; }
+      .block { border: 0.5px solid #ccc !important; padding: 14px 18px !important; }
+      .block-surf { background: #f5f5f5 !important; }
+      .block-header { margin-bottom: 12px !important; padding-bottom: 10px !important; }
+      .field { margin-bottom: 10px !important; }
+      input[type=text], textarea { background: white !important; border-bottom: 0.5px solid #ccc !important; padding: 6px 8px !important; font-size: 11px !important; }
+      textarea { min-height: 40px !important; }
+      tbody td input { padding: 6px 8px !important; font-size: 11px !important; }
+      .status-btn.on, .pulse-btn.on { background: #1C1C1A !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .btn-wrap { display: none !important; }
+      .page-footer { margin-top: 16px !important; padding-top: 12px !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="page-header">
+    <div class="page-title">Шаблон<br><em>ретроспективы</em></div>
+    <div class="page-meta">
+      <div class="page-brand">Реалити ПМ</div>
+      <div class="page-version">версия 1.0</div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <div class="block block-full">
+      <div class="block-header"><div class="block-num">01</div><div class="block-title">Контекст спринта</div></div>
+      <div class="row2">
+        <div class="field">
+          <label>Название / номер спринта</label>
+          <input type="text" placeholder="Спринт 3 / Q2 Запуск">
+        </div>
+        <div class="field">
+          <label>Период</label>
+          <input type="text" placeholder="дд.мм — дд.мм.гггг">
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <label>Цель спринта</label>
+        <input type="text" placeholder="Что планировали достичь">
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <span class="status-label">Результат</span>
+        <div class="status-row">
+          <button class="status-btn" onclick="toggle(this,'status')">Достигнута</button>
+          <button class="status-btn" onclick="toggle(this,'status')">Частично</button>
+          <button class="status-btn" onclick="toggle(this,'status')">Не достигнута</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-header"><div class="block-num">02</div><div class="block-title">Что сработало</div></div>
+      <div class="field">
+        <label>Что делаем и дальше</label>
+        <textarea placeholder="Конкретные практики и решения, которые дали результат"></textarea>
+      </div>
+      <div class="field">
+        <label>Почему сработало</label>
+        <textarea placeholder="Причина успеха — чтобы повторить осознанно"></textarea>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-header"><div class="block-num">03</div><div class="block-title">Что не сработало</div></div>
+      <div class="field">
+        <label>Что мешало</label>
+        <textarea placeholder="Блокеры, проблемы, конфликты, недопонимания"></textarea>
+      </div>
+      <div class="field">
+        <label>Почему возникло</label>
+        <textarea placeholder="Корневая причина — не симптом, а источник"></textarea>
+      </div>
+    </div>
+
+    <div class="block block-full">
+      <div class="block-header"><div class="block-num">04</div><div class="block-title">Метрики спринта</div></div>
+      <div class="row3">
+        <div class="field">
+          <label>Запланировано задач</label>
+          <input type="text" placeholder="0">
+        </div>
+        <div class="field">
+          <label>Выполнено</label>
+          <input type="text" placeholder="0">
+        </div>
+        <div class="field">
+          <label>Перенесено в следующий</label>
+          <input type="text" placeholder="0">
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <label>Причина переноса</label>
+        <input type="text" placeholder="Почему задачи не были закрыты в срок">
+      </div>
+    </div>
+
+    <div class="block block-full">
+      <div class="block-header"><div class="block-num">05</div><div class="block-title">Action items</div></div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:42%">Конкретное изменение</th>
+            <th style="width:30%">Ответственный</th>
+            <th style="width:28%">Срок</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><input type="text" placeholder="Что именно меняем"></td><td><input type="text" placeholder="Имя"></td><td><input type="text" placeholder="дд.мм.гггг"></td></tr>
+          <tr><td><input type="text" placeholder="Что именно меняем"></td><td><input type="text" placeholder="Имя"></td><td><input type="text" placeholder="дд.мм.гггг"></td></tr>
+          <tr><td><input type="text" placeholder="Что именно меняем"></td><td><input type="text" placeholder="Имя"></td><td><input type="text" placeholder="дд.мм.гггг"></td></tr>
+          <tr><td><input type="text" placeholder="Что именно меняем"></td><td><input type="text" placeholder="Имя"></td><td><input type="text" placeholder="дд.мм.гггг"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="block block-full block-surf">
+      <div class="block-header"><div class="block-num">06</div><div class="block-title">Пульс команды</div></div>
+      <div class="row2">
+        <div class="field">
+          <span class="pulse-label">Энергия команды (1 — выгорание, 5 — на подъёме)</span>
+          <div class="pulse-row">
+            <button class="pulse-btn" onclick="toggle(this,'pulse')">1</button>
+            <button class="pulse-btn" onclick="toggle(this,'pulse')">2</button>
+            <button class="pulse-btn" onclick="toggle(this,'pulse')">3</button>
+            <button class="pulse-btn" onclick="toggle(this,'pulse')">4</button>
+            <button class="pulse-btn" onclick="toggle(this,'pulse')">5</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Один честный комментарий от команды</label>
+          <textarea placeholder="Без протокола — что реально думают люди"></textarea>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="footer-note">Шаблон является живым документом и обновляется по мере развития проекта.</div>
+    <div class="footer-brand">Реалити ПМ</div>
+  </div>
+</div>
+
+<div class="btn-wrap">
+  <button class="btn-print" onclick="window.print()">Распечатать / Сохранить как PDF</button>
+  <button class="btn-reset" onclick="resetAll()">Сбросить поля</button>
+</div>
+
+<script>
+  function toggle(btn, group) {
+    btn.parentElement.querySelectorAll('.' + (group === 'status' ? 'status-btn' : 'pulse-btn')).forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+  }
+  function resetAll() {
+    if (!confirm('Сбросить все заполненные поля?')) return;
+    document.querySelectorAll('input[type=text], textarea').forEach(el => el.value = '');
+    document.querySelectorAll('.status-btn, .pulse-btn').forEach(b => b.classList.remove('on'));
+  }
+</script>
+</body>
+</html>
